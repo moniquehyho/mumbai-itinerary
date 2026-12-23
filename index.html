@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9480f">
+<title>Mumbai Itineraries · 24–28 Dec 2026</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f2933;--muted:#6b7280;--accent:#d9480f;--gem:#7c3aed;--line:#e5e0d8;--drop:#fde68a;--panel:#fbf8f3;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#eee;--muted:#a1a1aa;--line:#34343b;--drop:#5b4a12;--panel:#26262b;--ok:#4ade80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 6px;max-width:1500px;margin:auto}h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.sticky{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 16px 6px;margin:0 -16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.daynav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.daynav::-webkit-scrollbar{display:none}
+.daynav button{flex:0 0 auto;border-radius:999px;font-weight:600}.daynav small{font-weight:400;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable=true]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#editBtn[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;padding:12px 16px 40px;max-width:1500px;margin:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.day h2{margin:0;font-size:1rem}.day .sub{color:var(--muted);font-size:.8rem;margin:2px 0 10px;min-height:1em}
+.list{flex:1;min-height:60px;display:flex;flex-direction:column;gap:8px;border-radius:8px;padding:2px}.list.over{background:var(--drop)}
+.list:empty::after{content:'Drag or copy cards here';color:var(--muted);font-size:.8rem;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.editing .item{cursor:auto}body:not(.editing) .item .row{user-select:none;-webkit-user-select:none}
+.item.gem{border-left:4px solid var(--gem)}.item.dragging{opacity:.35}
+.row{display:flex;gap:8px;align-items:flex-start}
+.ghost{position:fixed;pointer-events:none;z-index:99;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:rotate(1.5deg)}
+.handle{cursor:grab;color:var(--muted);user-select:none;padding:2px;font-size:1.15rem;line-height:1;touch-action:none}
+.body{flex:1;min-width:0}
+.time{width:6.8rem;font:inherit;font-size:.8rem;font-weight:600;color:var(--accent);background:transparent;border:1px dashed transparent;border-radius:4px;padding:1px 3px}
+.time:hover,.time:focus{border-color:var(--line)}
+.title{font-size:.9rem;font-weight:600;outline:none;margin-top:2px}.note{font-size:.78rem;color:var(--muted);outline:none}
+body.editing [contenteditable=true]{background:var(--card);border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);padding:1px 3px}
+.gemtag{color:var(--gem);font-weight:700;font-size:.7rem;letter-spacing:.03em}
+.ctl{display:flex;flex-direction:column;gap:2px;align-items:center}
+.ctl button{border:none;background:none;color:var(--muted);padding:0 4px;font-size:1rem}.ctl .more{font-size:.8rem}.ctl .cp{font-size:.95rem}
+.details{display:none;margin-top:8px;background:var(--panel);border-radius:6px;padding:8px 10px;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+.item.open .details{display:block}
+.details h4{margin:6px 0 2px;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}.details h4:first-child{margin-top:0}
+.details a{color:var(--accent)}
+.copybox{margin-top:8px;padding:8px;background:var(--panel);border-radius:6px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:auto}
+.copybox[hidden]{display:none}
+.copybox select{font:inherit;font-size:.85rem;max-width:100%;padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cpGo{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cpMsg{width:100%;color:var(--ok);font-weight:600}.cpMsg:empty{display:none}
+.add{margin-top:8px;width:100%;border-style:dashed}
+.legend{font-size:.8rem;color:var(--muted)}
+@media (max-width:640px){
+ header{padding:14px 12px 4px}h1{font-size:1.25rem}
+ .sticky{margin:0 -12px;padding-left:12px;padding-right:12px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{flex:0 0 auto;font-size:.85rem;padding:8px 12px}
+ .toolbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.toolbar button{flex:0 0 auto}
+ .board{grid-template-columns:1fr;padding:8px 12px 60px;gap:12px}
+ .handle{font-size:1.4rem;padding:8px 6px;margin:-6px 0 -6px -4px}
+ .ctl button{min-width:40px;min-height:34px;font-size:1.05rem}
+ .time{font-size:16px;width:8.2rem}
+ body.editing [contenteditable=true],.copybox select{font-size:16px}
+ .title{font-size:1rem}.note{font-size:.85rem}.details{font-size:.88rem}
+ button{min-height:38px}
+}
+</style></head><body>
+<header>
+<h1>Mumbai · 5-Day Itineraries</h1>
+<p>Arrive Mumbai airport 24 Dec 2026, 7am · Depart Navi Mumbai International Airport 28 Dec, 9pm</p>
+<div class="sticky"><div class="tabs" role="tablist" id="tabs"></div><nav class="daynav" id="daynav" aria-label="Jump to day"></nav></div>
+<p id="planSub"></p>
+<div class="toolbar">
+<button type="button" id="editBtn" aria-pressed="false">✏️ Edit text: off</button>
+<button type="button" id="expandAll">Expand all details</button>
+<button type="button" id="sortAll">Sort each day by time</button>
+<button type="button" id="exportBtn">Export JSON</button>
+<button type="button" id="importBtn">Import JSON</button>
+<button type="button" id="resetBtn">Reset this plan</button>
+<input type="file" id="fileIn" accept="application/json" hidden>
+</div>
+<p class="legend">Tap a card (or ▾) for place info &amp; transport · Drag ⠿ to move items or change days · 📋 copies a card to another plan/day · Tap the time to change it · Turn on <b>Edit text</b> to change wording · Saved in this browser · <span class="gemtag">◆ HIDDEN GEM</span> = purple edge</p>
+</header>
+<main class="board" id="board" aria-live="polite"><p>Loading itinerary… If this message stays, open the file directly in Chrome, Edge or Safari (SharePoint/OneDrive previews block scripts).</p></main>
+<script>
+const P={
+airport:{about:"Chhatrapati Shivaji Maharaj International Airport (BOM). Domestic flights from Kochi usually use Terminal 1 (Santacruz) or Terminal 2 (Sahar) – check your boarding pass.",go:"Prepaid taxi counters and app cabs (Uber/Ola) at arrivals. To Colaba: 60–90 min by road (Western Express Hwy → Sea Link → Coastal Road). To Andheri West: 20–40 min. Metro Line 3 (Aqua Line) has airport stations running to South Mumbai – handy if travelling light.",tips:"Use the official app-cab pickup zone; ignore touts in the arrivals hall."},
+irani:{about:"Irani cafés were set up by Zoroastrian Iranian migrants in the late 19th/early 20th century – bentwood chairs, marble tables, mirrors. Kyani & Co. (near Metro Cinema) and Café Excelsior (Fort) are classics.",go:"Near CSMT / Churchgate stations. From Colaba: 10 min by taxi.",tips:"Order bun maska + Irani chai, akuri (spiced scrambled egg), and mawa cake."},
+gateway:{about:"Basalt arch built in 1924 to commemorate the 1911 visit of King George V. Overlooks the harbour opposite the Taj Mahal Palace hotel (1903).",go:"Colaba – walkable from Colaba hotels. Nearest stations: CSMT or Churchgate (taxi 10 min). Metro Line 3 has a Colaba-area terminus nearby.",tips:"Very crowded on holidays. Ignore unofficial 'guides' and photo sellers. Security checks at the entry."},
+colaba:{about:"Colaba Causeway is a lively street market lined with colonial buildings – clothes, jewellery, curios. Leopold Café (1871) and Café Mondegar are landmarks.",go:"Walkable from the Gateway. Taxis only in South Mumbai – auto-rickshaws don't run south of Bandra.",tips:"Bargain – start around half the asking price. Watch for pickpockets."},
+bademiya:{about:"Late-night kebab stall behind the Taj, operating since the 1940s. Seekh kebabs, baida roti, chicken tikka.",go:"Tulloch Road, Colaba – 5 min walk from the Gateway.",tips:"Evenings are busiest; choose the sit-down outlet if you prefer more comfort."},
+holyname:{about:"Holy Name Cathedral (1905) – seat of the Archdiocese of Bombay, with Gothic-revival architecture and painted ceilings.",go:"Nathalal Parekh Marg, Colaba – short walk/taxi from Colaba Causeway.",tips:"Christmas Eve midnight Mass is very popular; arrive early and dress modestly."},
+csmt:{about:"Chhatrapati Shivaji Maharaj Terminus (Victoria Terminus, 1888) – UNESCO World Heritage Site, Victorian Gothic + Indian architecture by F.W. Stevens. Still a working railway station.",go:"CSMT station (Central & Harbour lines); Metro Line 3 CSMT stop. Taxi from Colaba 10–15 min.",tips:"Best photographed from the opposite side of the road/across from the BMC building. Heritage museum tours may need prior booking."},
+fort:{about:"The Fort precinct – Flora Fountain (1864), Horniman Circle, Rajabai Clock Tower and Bombay High Court – part of the UNESCO 'Victorian Gothic and Art Deco Ensembles of Mumbai'.",go:"Walk from CSMT or Churchgate. Everything is within ~1.5 km.",tips:"University and High Court are generally exterior viewing only. Go in the morning before the heat."},
+csmvs:{about:"Chhatrapati Shivaji Maharaj Vastu Sangrahalaya (Prince of Wales Museum, 1922) – Indo-Saracenic building with sculpture, miniature paintings and decorative arts.",go:"Kala Ghoda – 10 min walk from Churchgate; taxi from Colaba 5 min.",tips:"Allow 1.5–2 hrs. Check holiday opening hours; audio guide is worthwhile."},
+kalaghoda:{about:"Mumbai's art district: Jehangir Art Gallery, galleries, boutiques, cafés, and the sky-blue Keneseth Eliyahoo Synagogue (1884).",go:"Between Colaba and Fort – walkable from CSMVS.",tips:"Synagogue entry has security checks and may need ID; check visiting times."},
+britannia:{about:"Britannia & Co. – Parsi restaurant in Ballard Estate since 1923, famous for berry pulao.",go:"Ballard Estate, ~10 min walk from CSMT.",tips:"Lunch only and usually closed Sundays; check holiday hours before going."},
+khotachiwadi:{about:"18th-century East Indian Christian hamlet in Girgaon with wooden houses, balconies and narrow lanes – often decorated at Christmas.",go:"Charni Road or Girgaon stations (Western Line) then walk 10 min; taxi from Fort 15 min.",tips:"It's a residential area – keep noise down and ask before photographing people or homes."},
+marinedrive:{about:"3.6 km Art Deco seafront promenade called the 'Queen's Necklace' for its lights at night.",go:"Churchgate or Marine Lines stations. Taxi from Colaba 10 min.",tips:"Sunset is the best time. Great for a slow walk."},
+chowpatty:{about:"Girgaon Chowpatty – city beach at the north end of Marine Drive, known for street-food stalls (bhel puri, pani puri, kulfi).",go:"Charni Road station; walk from Marine Drive.",tips:"Not for swimming. Eat at busy stalls; ask for filtered water."},
+bandra_xmas:{about:"Bandra's Catholic neighbourhoods light up at Christmas – Hill Road, Pali Hill and Ranwar lanes decorated with stars and cribs.",go:"Bandra station (Western Line) then auto. From Andheri: 20–30 min by cab. From Colaba: 45–60 min via Sea Link.",tips:"Expect heavy traffic and crowds on 24/25 Dec. Walk the lanes rather than drive."},
+mountmary:{about:"Basilica of Our Lady of the Mount (rebuilt 1904) on a hilltop in Bandra – a pilgrimage site for people of all faiths.",go:"Bandra station then auto (10 min) up Mount Mary Road.",tips:"Christmas services draw big crowds. Dress modestly."},
+elephanta:{about:"UNESCO World Heritage rock-cut caves (c. 5th–8th century) on Gharapuri island, dedicated mainly to Shiva. The 6 m three-headed Sadashiva sculpture is the highlight.",go:"Ferry from the Gateway of India (~1 hr each way); first boats in the morning. From the jetty a short toy train/walk then ~120 steps up.",tips:"Closed on Mondays. Allow 4–5 hrs total. Carry water; beware of monkeys snatching food. Check the last return ferry time."},
+crawford:{about:"Mahatma Jyotiba Phule Market (Crawford Market, 1869) – Norman-Gothic market hall with friezes by Lockwood Kipling. Spices, dry fruits, imported goods.",go:"Opposite CSMT area – 10 min walk from CSMT station.",tips:"Quote prices before weighing. Spices: buy sealed packs for flights."},
+chorbazaar:{about:"'Thieves' market' on Mutton Street – antiques, vintage Bollywood posters, old brass, gramophones, lamps.",go:"Grant Road or Sandhurst Road stations; taxi from CSMT 10 min.",tips:"Many shops shut on Fridays (when the flea market is busiest). Bargain hard; check authenticity."},
+mohdali:{about:"Mohammed Ali Road near Minara Masjid – Mumbai's best-known evening food street: kebabs, nalli nihari, malpua, phirni.",go:"Masjid or Sandhurst Road stations. Taxi from CSMT 10 min.",tips:"Crowded and busy; keep valuables close. Dress modestly."},
+kanheri:{about:"Over 100 Buddhist rock-cut caves (c. 1st century BCE onwards) inside Sanjay Gandhi National Park – viharas, a large chaitya hall and forest views.",go:"Borivali station (East exit) → park main gate. Kanheri is ~7 km inside the park; use the park bus or your cab (vehicle entry fee). From Andheri: 45–60 min by road; from Colaba: 1.5 hrs.",tips:"The park is closed on Mondays. Go early; carry water and wear good shoes."},
+banganga:{about:"Ancient freshwater tank in Walkeshwar, Malabar Hill, surrounded by temples and steps – legend links it to Lord Rama.",go:"Grant Road station then taxi (10 min), or taxi from Marine Drive 15 min.",tips:"Quiet in the late afternoon. Remove shoes at the temples."},
+dhobighat:{about:"Mahalaxmi Dhobi Ghat – a huge open-air laundry where washers have worked in rows of concrete pens for generations.",go:"Mahalaxmi station (Western Line) – view from the bridge right outside the station.",tips:"Viewing from the bridge is free. Inside visits need a local guide; ask before taking photos."},
+hajiali:{about:"Haji Ali Dargah (1431) – a white Indo-Islamic shrine on an islet, reached by a causeway.",go:"Mahalaxmi station then taxi 5 min. Bus/taxi along Lala Lajpat Rai Marg.",tips:"The causeway floods at high tide – check tide times. Cover your head and shoulders; leave shoes outside."},
+bandra:{about:"Bandra Fort (Castella de Aguada, 1640, Portuguese) with views of the Bandra–Worli Sea Link; Bandstand seafront; Carter Road promenade.",go:"Bandra station then auto (10–15 min).",tips:"Sunset at Bandstand or Carter Road. Crowded on weekends."},
+ranwar:{about:"Ranwar and Chapel Road – old East Indian/Catholic village lanes with cottages and colourful street murals.",go:"Bandra station then auto to Hill Road / Chapel Road.",tips:"Walk respectfully – these are homes. Pair with Hill Road cafés."},
+sassoon:{about:"Sassoon Dock (1875) – one of Mumbai's oldest docks; the Koli fishing community's dawn fish auctions.",go:"Colaba – 5–10 min taxi from Colaba Causeway.",tips:"Smelly and slippery – wear closed shoes. Photography can be restricted; always ask."},
+dharavi:{about:"One of Asia's largest informal settlements and a hive of small industries – pottery, recycling, leather, textiles.",go:"Mahim Junction (Western Line) or Sion station. From Andheri ~40 min by cab; from Colaba ~45–60 min.",tips:"Go only with a reputable, community-run guided tour. Respect no-photo rules. Weekdays show workshops in action."},
+thali:{about:"Gujarati/Maharashtrian thali – unlimited refills of dal, sabzi, rotis, rice and sweets.",go:"Options near Kalbadevi/Fort in the south, or in Andheri/Juhu.",tips:"Eat lunch before your airport run."},
+nmia_colaba:{about:"Navi Mumbai International Airport (NMIA) in Ulwe – Mumbai's newer airport.",go:"From Colaba: cab via Eastern Freeway → Atal Setu (Mumbai Trans Harbour Link, India's longest sea bridge, ~22 km) → Ulwe. About 1.5–2.5 hrs depending on traffic; Atal Setu has a toll.",tips:"Confirm terminal and check-in cut-off with the airline. Allow extra time – evening traffic is unpredictable."},
+nmia_andheri:{about:"Navi Mumbai International Airport (NMIA) in Ulwe – Mumbai's newer airport.",go:"From Andheri: cab via JVLR/SCLR → Eastern Freeway → Atal Setu, or via the Vashi bridge. About 1.5–2 hrs (longer in peak traffic). Atal Setu has a toll.",tips:"This is your Atal Setu ride from the PDF plan. Confirm terminal and check-in cut-off with the airline."},
+andheri_arr:{about:"Base: Azad Nagar, Andheri West – a residential suburb close to Juhu, Versova and Bandra.",go:"From the airport: cab 20–40 min. Azad Nagar station on Metro Line 1 (Versova–Andheri–Ghatkopar) is nearby; Andheri Western Line station is 1 stop away by metro.",tips:"Andheri traffic is heavy at peak times – the metro is often quicker."},
+gilbert:{about:"Gilbert Hill – a ~60 m black basalt monolith formed around 66 million years ago, a rare geological monument, with temples on top.",go:"Andheri West, ~10 min by auto from Azad Nagar.",tips:"Steep steps to the top; go in the morning. Remove shoes at the temple."},
+prithvi:{about:"Prithvi Theatre (founded 1978 by the Kapoor family) – intimate theatre with a much-loved garden café (Irish coffee, cheese toast). ISKCON Juhu temple is nearby.",go:"Juhu Church Road – 15 min by auto from Azad Nagar.",tips:"Check the play schedule – you might catch an evening show."},
+juhu:{about:"Juhu Beach – long suburban beach popular for sunsets and street food (pav bhaji, gola, bhel). Several film-star homes are close by.",go:"Auto 15–20 min from Azad Nagar; Vile Parle or Santacruz station then auto.",tips:"Not for swimming. Very crowded at weekends and holidays."},
+mal_hill:{about:"Malabar Hill – upscale area with Hanging Gardens and Kamala Nehru Park (views over Marine Drive). Antilia (the Ambani residence) is on Altamount Road.",go:"Taxi from Haji Ali 10 min.",tips:"Antilia is a drive-by only – you can't stop or take photos near it."},
+sealink:{about:"Bandra–Worli Sea Link (opened 2009) – a 5.6 km cable-stayed bridge over Mahim Bay, now linked to the Coastal Road.",go:"Taken by cab between Bandra and Worli; toll payable.",tips:"No stopping or walking on the bridge. Best at sunset."},
+travel_south:{about:"Getting from Andheri to South Mumbai.",go:"Western Line local: Andheri → Churchgate ~45 min (fast trains), then taxi to the Gateway. Or a cab via Sea Link + Coastal Road ~60 min early morning.",tips:"Avoid trains 8–11am and 5–9pm. First-class tickets are less crowded; women's compartments are marked."},
+versova:{about:"Versova Koliwada – one of Mumbai's original Koli fishing villages with colourful boats, drying fish and narrow lanes.",go:"Versova Metro station (Line 1) then walk/auto 10 min; ~10 min from Azad Nagar.",tips:"Strong fish smell. Ask before photographing people."},
+malvani:{about:"Malvani cuisine from Maharashtra's Konkan coast – coconut-and-kokum curries, surmai/pomfret fry, sol kadhi. Gajalee is well known.",go:"Several branches in the western suburbs – short cab ride from Andheri.",tips:"Ask for spice levels; try sol kadhi to cool down."},
+rest:{about:"Downtime – you started early.",go:"–",tips:"Hydrate and rest before the evening."},
+lunch:{about:"Meal break.",go:"Nearby options.",tips:"Choose busy places; drink bottled or filtered water."}
+};
+
+const PLANS={
+A:{name:"Plan A · Colaba base",sub:"South Mumbai base · heritage-focused · ~9.5 kg souvenirs",days:[
+ {title:"Day 1 · Thu 24 Dec",sub:"Arrival & Colaba (Christmas Eve)",items:[
+  ["07:00","Land & transfer to Colaba","Drop bags at hotel","airport"],
+  ["09:30","Irani café breakfast","Kyani & Co. / Café Excelsior","irani"],
+  ["11:00","Gateway of India & Taj","","gateway"],
+  ["13:00","Lunch: Bademiya / Leopold","","bademiya"],
+  ["14:30","Rest","","rest"],
+  ["17:00","Colaba Causeway","Street shopping","colaba"],
+  ["23:00","Midnight Mass – Holy Name Cathedral","","holyname"]]},
+ {title:"Day 2 · Fri 25 Dec",sub:"Heritage South Mumbai (Christmas Day)",items:[
+  ["08:30","CSMT (UNESCO)","","csmt"],
+  ["09:30","Fort precinct walk","Flora Fountain, Horniman Circle, Rajabai","fort"],
+  ["11:00","CSMVS Museum & Kala Ghoda","Synagogue, Jehangir Gallery","csmvs"],
+  ["13:30","Lunch: Britannia & Co.","Check holiday hours","britannia"],
+  ["15:30","Khotachiwadi","Heritage hamlet","khotachiwadi",1],
+  ["17:30","Marine Drive & Chowpatty","Sunset, bhel puri","marinedrive"],
+  ["20:00","Bandra Christmas lights (optional)","","bandra_xmas"]]},
+ {title:"Day 3 · Sat 26 Dec",sub:"Elephanta & old bazaars",items:[
+  ["08:30","Ferry to Elephanta Caves","","elephanta"],
+  ["13:30","Lunch in Colaba","","lunch"],
+  ["15:00","Crawford Market","Spices, dry fruits","crawford"],
+  ["16:30","Chor Bazaar","Antiques & posters","chorbazaar",1],
+  ["19:00","Mohammed Ali Road food","","mohdali"]]},
+ {title:"Day 4 · Sun 27 Dec",sub:"Caves, sea temples & Bandra",items:[
+  ["07:00","Kanheri Caves, SGNP","","kanheri",1],
+  ["12:00","Lunch in Bandra","","lunch"],
+  ["13:30","Ranwar & Chapel Road art","","ranwar",1],
+  ["15:00","Mount Mary & Bandra Fort","","bandra"],
+  ["17:00","Carter Road sunset","Or alt: Banganga / Dhobi Ghat / Haji Ali","bandra"]]},
+ {title:"Day 5 · Mon 28 Dec",sub:"Last morning & departure",items:[
+  ["06:30","Sassoon Dock (optional)","Dawn fish auction","sassoon",1],
+  ["09:30","Dharavi tour or souvenir shopping","","dharavi"],
+  ["13:00","Farewell thali lunch","","thali"],
+  ["15:30","Leave for Navi Mumbai Airport","Via Atal Setu","nmia_colaba"],
+  ["18:30","Arrive at airport","Flight 21:00","nmia_colaba"]]}
+]},
+B:{name:"Plan B · Andheri base (PDF)",sub:"Azad Nagar, Andheri West · based on your PDF groups · light shopping",days:[
+ {title:"Day 1 · Thu 24 Dec",sub:"Arrival & neighbourhood (Christmas Eve)",items:[
+  ["07:00","Land & transfer to Azad Nagar","~30 min, drop bags","andheri_arr"],
+  ["11:00","Gilbert Hill","","gilbert",1],
+  ["14:00","Rest","","rest"],
+  ["16:00","Prithvi Theatre café & ISKCON Juhu","","prithvi",1],
+  ["17:45","Juhu Beach sunset","Group D","juhu"],
+  ["20:00","Bandra Christmas Eve","Hill Road lights","bandra_xmas"],
+  ["21:00","Mount Mary Basilica","","mountmary"]]},
+ {title:"Day 2 · Fri 25 Dec",sub:"Group C – coast road (Christmas Day)",items:[
+  ["09:00","Bandra Fort & Bandstand","Drive past Mannat / Galaxy","bandra"],
+  ["10:30","Ranwar village lanes","","ranwar",1],
+  ["11:30","Bandra–Worli Sea Link","","sealink"],
+  ["12:00","Haji Ali Dargah","Check low tide","hajiali"],
+  ["14:30","Malabar Hill","Hanging Gardens, Antilia drive-by","mal_hill"],
+  ["15:30","Banganga Tank","","banganga",1],
+  ["17:30","Marine Drive & Chowpatty","Group A; cab home","marinedrive"]]},
+ {title:"Day 3 · Sat 26 Dec",sub:"Group A – Elephanta & heritage",items:[
+  ["07:00","Travel south","Local train or cab","travel_south"],
+  ["08:30","Ferry to Elephanta Caves","","elephanta"],
+  ["14:00","Lunch: Britannia / Irani café","","britannia"],
+  ["15:30","CSMT & Flora Fountain","","csmt"],
+  ["16:30","Kala Ghoda","","kalaghoda"],
+  ["18:00","Crawford Market","Quick spice stop","crawford"],
+  ["19:30","Mohammed Ali Road","Group B; cab home","mohdali"]]},
+ {title:"Day 4 · Sun 27 Dec",sub:"Group D – forest caves & fishing village",items:[
+  ["07:30","Kanheri Caves, SGNP","","kanheri"],
+  ["13:00","Lunch in Andheri / Versova","","lunch"],
+  ["15:30","Versova Koliwada","","versova",1],
+  ["20:00","Malvani seafood dinner","e.g. Gajalee","malvani"]]},
+ {title:"Day 5 · Mon 28 Dec",sub:"Easy morning & departure",items:[
+  ["09:30","Dharavi tour (optional)","","dharavi"],
+  ["13:00","Lunch & pack","","thali"],
+  ["15:30","Leave for Navi Mumbai Airport","Atal Setu ride","nmia_andheri"],
+  ["18:30","Arrive at airport","Flight 21:00","nmia_andheri"]]}
+]},
+C:{name:"Plan C · My plan",sub:"Your own plan – Day 1 set; use 📋 on any card to copy it in",days:[
+ {title:"Day 1 · Thu 24 Dec",sub:"South Mumbai highlights",items:[
+  ["09:30","Gateway of India","Morning","gateway"],
+  ["10:00","Elephanta Caves by boat from Gateway","Morning · back ~14:30","elephanta"],
+  ["15:30","CST terminus","Afternoon","csmt"],
+  ["16:30","Flora Fountain","Afternoon","fort"],
+  ["17:45","Marine Drive – sunset","Evening","marinedrive"],
+  ["18:45","Chowpatty Beach","Evening","chowpatty"]]},
+ {title:"Day 2 · Fri 25 Dec",sub:"",items:[]},
+ {title:"Day 3 · Sat 26 Dec",sub:"",items:[]},
+ {title:"Day 4 · Sun 27 Dec",sub:"",items:[]},
+ {title:"Day 5 · Mon 28 Dec",sub:"",items:[]}
+]}};
+
+const SS=(function(){let ok=false;try{const k='__t';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);ok=true}catch(e){}
+const mem={};return{get:k=>{try{return ok?window.localStorage.getItem(k):(k in mem?mem[k]:null)}catch(e){return null}},set:(k,v)=>{try{ok?window.localStorage.setItem(k,v):mem[k]=v}catch(e){mem[k]=v}}}})();
+(function(){
+const board=document.getElementById('board'),dn=document.getElementById('daynav');
+const clone=o=>JSON.parse(JSON.stringify(o));
+let uid=0;const nid=()=>'i'+Date.now().toString(36)+(uid++);
+function build(key){return PLANS[key].days.map(d=>({title:d.title,sub:d.sub,items:d.items.map(([t,title,note,p,gem])=>{const x=P[p]||{};return{id:nid(),t,title,note,gem:!!gem,place:p,about:x.about||'',go:x.go||'',tips:x.tips||''}})}))}
+function valid(d){return Array.isArray(d)&&d.every(x=>x&&typeof x.title==='string'&&Array.isArray(x.items))}
+const store={};
+function load(k){try{const s=JSON.parse(SS.get('mumbai-plan-'+k));if(valid(s))return s}catch(e){}return build(k)}
+Object.keys(PLANS).forEach(k=>store[k]=load(k));
+let cur=SS.get('mumbai-cur')||'A';if(!PLANS[cur])cur='A';
+let open=new Set(),edit=false;
+const state=()=>store[cur];
+function saveK(k){SS.set('mumbai-plan-'+k,JSON.stringify(store[k]))}
+function save(){saveK(cur);SS.set('mumbai-cur',cur)}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function maps(it){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.title.replace(/^(Lunch:|Land &|Ferry to)\s*/i,'')+' Mumbai')}
+const sortDay=d=>d.items.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+function render(){
+ const ED=edit?'true':'false';document.body.classList.toggle('editing',edit);
+ document.getElementById('tabs').innerHTML=Object.keys(PLANS).map(k=>`<button type="button" class="tab" role="tab" data-k="${k}" aria-selected="${k===cur}">${esc(PLANS[k].name)}</button>`).join('');
+ document.getElementById('planSub').textContent=PLANS[cur].sub;
+ dn.innerHTML=state().map((d,i)=>`<button type="button" data-i="${i}">${esc(d.title.split('·')[0].trim())} <small>${esc((d.title.split('·')[1]||'').trim())}</small></button>`).join('');
+ const planOpts=Object.keys(PLANS).map(k=>`<option value="${k}">${esc(PLANS[k].name)}</option>`).join('');
+ board.innerHTML=state().map((d,di)=>`<section class="day"><h2>${esc(d.title)}</h2><div class="sub">${esc(d.sub)}</div>
+<div class="list" data-day="${di}">${d.items.map(it=>`<div class="item${it.gem?' gem':''}${open.has(it.id)?' open':''}" data-id="${it.id}">
+<div class="row"><span class="handle" aria-label="Drag to move" title="Drag to move">⠿</span>
+<div class="body"><input class="time" type="time" value="${esc(it.t)}" aria-label="Time">${it.gem?' <span class="gemtag">◆ HIDDEN GEM</span>':''}
+<div class="title" contenteditable="${ED}" spellcheck="false" data-f="title">${esc(it.title)}</div>
+<div class="note" contenteditable="${ED}" spellcheck="false" data-f="note">${esc(it.note)}</div></div>
+<div class="ctl"><button type="button" class="more" aria-expanded="${open.has(it.id)}" aria-label="Show details" title="Details">${open.has(it.id)?'▴':'▾'}</button><button type="button" class="cp" aria-label="Copy to another plan" title="Copy to plan…">📋</button><button type="button" class="del" aria-label="Delete item" title="Delete">×</button></div></div>
+<div class="copybox" hidden><label>Copy to <select class="cpPlan" aria-label="Target plan">${planOpts}</select></label><select class="cpDay" aria-label="Target day">${state().map((x,i)=>`<option value="${i}"${i===di?' selected':''}>Day ${i+1}</option>`).join('')}</select><button type="button" class="cpGo">Copy</button><button type="button" class="cpX">Cancel</button><div class="cpMsg" aria-live="polite"></div></div>
+<div class="details"><h4>About</h4><div contenteditable="${ED}" data-f="about">${esc(it.about)}</div>
+<h4>Getting there</h4><div contenteditable="${ED}" data-f="go">${esc(it.go)}</div>
+<h4>Tips</h4><div contenteditable="${ED}" data-f="tips">${esc(it.tips)}</div>
+<h4>Map</h4><a href="${maps(it)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+</div>`).join('')}</div><button type="button" class="add" data-day="${di}">+ Add item</button></section>`).join('')}
+function find(id){for(const d of state()){const i=d.items.findIndex(x=>x.id===id);if(i>-1)return{d,i,it:d.items[i]}}return null}
+board.addEventListener('change',e=>{if(e.target.classList.contains('time')){const f=find(e.target.closest('.item').dataset.id);if(f){f.it.t=e.target.value;save()}}});
+board.addEventListener('input',e=>{const f0=e.target.dataset&&e.target.dataset.f;if(!f0)return;const f=find(e.target.closest('.item').dataset.id);if(f){f.it[f0]=e.target.textContent.trim();save()}});
+board.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(!b){if(edit||e.target.closest('input,select,label,a,.handle,.details,.copybox'))return;const item=e.target.closest('.item');if(item)item.querySelector('.more').click();return}
+ const item=b.closest('.item');
+ if(b.classList.contains('more')){const id=item.dataset.id;open.has(id)?open.delete(id):open.add(id);item.classList.toggle('open');b.textContent=open.has(id)?'▴':'▾';b.setAttribute('aria-expanded',open.has(id))}
+ else if(b.classList.contains('cp')){const box=item.querySelector('.copybox');box.hidden=!box.hidden;if(!box.hidden){const s=box.querySelector('.cpPlan');const o=[...s.options].find(o=>o.value!==cur);s.value=o?o.value:cur}}
+ else if(b.classList.contains('cpX')){b.closest('.copybox').hidden=true}
+ else if(b.classList.contains('cpGo')){const box=b.closest('.copybox'),f=find(item.dataset.id);const k=box.querySelector('.cpPlan').value,d=+box.querySelector('.cpDay').value;const tgt=store[k]&&store[k][d];if(!f||!tgt)return;
+  tgt.items.push(Object.assign(clone(f.it),{id:nid()}));sortDay(tgt);saveK(k);
+  if(k===cur){render();return}
+  const m=box.querySelector('.cpMsg');m.textContent='✓ Copied to '+PLANS[k].name+', Day '+(d+1);setTimeout(()=>{box.hidden=true;m.textContent=''},1600)}
+ else if(b.classList.contains('del')){const f=find(item.dataset.id);if(f&&confirm('Delete "'+f.it.title+'"?')){f.d.items.splice(f.i,1);save();render()}}
+ else if(b.classList.contains('add')){const it={id:nid(),t:'12:00',title:'New activity',note:'',gem:false,about:'',go:'',tips:''};state()[+b.dataset.day].items.push(it);open.add(it.id);save();render()}});
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;cur=t.dataset.k;open.clear();save();render()});
+dn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=board.querySelectorAll('.day')[+b.dataset.i];if(s){const y=s.getBoundingClientRect().top+scrollY-document.querySelector('.sticky').offsetHeight-8;scrollTo({top:y,behavior:'smooth'})}});
+let drag=null;
+board.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h)return;e.preventDefault();const item=h.closest('.item');const r=item.getBoundingClientRect();
+ const g=item.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);
+ item.classList.add('dragging');drag={item,g,dx:e.clientX-r.left,dy:e.clientY-r.top};h.setPointerCapture(e.pointerId)});
+board.addEventListener('pointermove',e=>{if(!drag)return;drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+ const el=document.elementFromPoint(e.clientX,e.clientY);const day=el&&el.closest('.day');const list=day&&day.querySelector('.list');
+ document.querySelectorAll('.list.over').forEach(l=>l!==list&&l.classList.remove('over'));if(!list)return;list.classList.add('over');
+ const after=[...list.querySelectorAll('.item:not(.dragging)')].find(s=>{const b=s.getBoundingClientRect();return e.clientY<b.top+b.height/2});
+ if(after)list.insertBefore(drag.item,after);else list.appendChild(drag.item);
+ if(e.clientY<60)window.scrollBy(0,-12);else if(e.clientY>innerHeight-60)window.scrollBy(0,12)});
+function endDrag(){if(!drag)return;drag.g.remove();drag.item.classList.remove('dragging');document.querySelectorAll('.list.over').forEach(l=>l.classList.remove('over'));
+ const all={};state().forEach(d=>d.items.forEach(it=>all[it.id]=it));
+ document.querySelectorAll('.list').forEach(l=>{state()[+l.dataset.day].items=[...l.querySelectorAll('.item')].map(n=>all[n.dataset.id]).filter(Boolean)});drag=null;save()}
+board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',endDrag);
+document.getElementById('editBtn').addEventListener('click',e=>{edit=!edit;e.target.textContent='✏️ Edit text: '+(edit?'on':'off');e.target.setAttribute('aria-pressed',edit);render()});
+document.getElementById('expandAll').addEventListener('click',e=>{const ids=state().flatMap(d=>d.items.map(i=>i.id));const all=ids.length&&ids.every(i=>open.has(i));open=all?new Set():new Set(ids);e.target.textContent=all?'Expand all details':'Collapse all details';render()});
+document.getElementById('sortAll').addEventListener('click',()=>{state().forEach(sortDay);save();render()});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Discard your changes to '+PLANS[cur].name+'?')){store[cur]=build(cur);open.clear();save();render()}});
+document.getElementById('exportBtn').addEventListener('click',()=>{const b=new Blob([JSON.stringify({plan:cur,days:state()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mumbai-plan-'+cur+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+const fi=document.getElementById('fileIn');document.getElementById('importBtn').addEventListener('click',()=>fi.click());
+fi.addEventListener('change',()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);const d=Array.isArray(j)?j:j.days;if(!valid(d))throw 0;if(j.plan&&PLANS[j.plan])cur=j.plan;d.forEach(x=>x.items.forEach(i=>{if(!i.id)i.id=nid()}));store[cur]=d;save();render()}).catch(()=>alert('That file is not a valid itinerary export.'));fi.value=''});
+render();
+})();
+</script></body></html>
